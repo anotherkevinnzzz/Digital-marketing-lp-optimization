@@ -19,6 +19,7 @@ import gradio as gr
 def load_channel_params():
     """Muat parameter kanal dari CSV outputs jika ada, fallback ke KaggleHub."""
     candidates = [
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "Output", "01_parameter_kanal.csv"),
         os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs", "01_parameter_kanal.csv"),
         "/content/outputs/01_parameter_kanal.csv",
     ]
@@ -407,4 +408,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--share", action="store_true", help="Buat tautan publik Gradio (cocok di Colab)")
     args = parser.parse_args()
-    build_app().launch(share=args.share, theme=gr.themes.Soft())
+    port = int(os.getenv("PORT", "7860"))
+    build_app().launch(
+        server_name="0.0.0.0",
+        server_port=port,
+        share=args.share,
+        theme=gr.themes.Soft(),
+    )
